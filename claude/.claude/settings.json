@@ -130,7 +130,8 @@
     "grafana-mcp@claude-plugins-official": true,
     "fluent-korean@fluent-korean": true,
     "codex@openai-codex": true,
-    "abdiff@2ykwang": true
+    "abdiff@2ykwang": true,
+    "figma@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "2ykwang-agent-skills": {
