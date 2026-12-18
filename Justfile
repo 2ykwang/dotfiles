@@ -2,19 +2,19 @@
 
 set shell := ["bash", "-cu"]
 
-packages := "zsh vim tmux git ghostty gnupg claude codex agents lazygit herdr zed"
+packages := "zsh vim tmux git ghostty gnupg claude codex agents lazygit herdr zed rex"
 
 # Show available commands
 default:
     @just --list
 
 # Run all setup steps
-all: brew link plugins claude hooks configure
+all: brew link plugins claude rex hooks configure
     @echo "Setup complete! Restart your shell or run: exec zsh"
 
 # Create symlinks using GNU Stow
 link:
-    @mkdir -p ~/.config/zsh ~/.config/ghostty ~/.config/lazygit ~/.config/herdr ~/.config/zed ~/.gnupg ~/.claude/skills ~/.codex ~/.agents/skills
+    @mkdir -p ~/.config/zsh ~/.config/ghostty ~/.config/lazygit ~/.config/herdr ~/.config/zed ~/.config/rex ~/.gnupg ~/.claude/skills ~/.codex ~/.agents/skills
     @chmod 700 ~/.gnupg
     @for pkg in {{ packages }}; do stow -v --restow "$pkg"; done
     @sed -i '' "s|pinentry-program .*|pinentry-program $(brew --prefix)/bin/pinentry-mac|" gnupg/.gnupg/gpg-agent.conf
@@ -36,6 +36,10 @@ plugins:
 # Install Claude Code via the native installer (skips if already installed)
 claude:
     @bash scripts/claude.sh
+
+# Install Rex's agent skill and hooks, then reload its config
+rex:
+    @bash scripts/rex.sh
 
 # Install the pre-commit and pre-push git hooks into .git/hooks (once per clone)
 hooks:
