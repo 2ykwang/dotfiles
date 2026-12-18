@@ -93,11 +93,23 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c 'import runpy; from pathlib import Path; runpy.run_path(str(Path.home().joinpath(\".claude/settings.json\").resolve().parents[2] / \"scripts/statusline.py\"), run_name=\"__main__\")' --expire",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
     "type": "command",
-    "command": "python3 -c 'import runpy; from pathlib import Path; runpy.run_path(str(Path.home().joinpath(\".claude/settings.json\").resolve().parents[2] / \"scripts/statusline.py\"), run_name=\"__main__\")'"
+    "command": "python3 -c 'import runpy; from pathlib import Path; runpy.run_path(str(Path.home().joinpath(\".claude/settings.json\").resolve().parents[2] / \"scripts/statusline.py\"), run_name=\"__main__\")'",
+    "refreshInterval": 30
   },
   "enabledPlugins": {
     "context7@claude-plugins-official": true,
