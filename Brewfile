@@ -3,6 +3,7 @@
 # =====================================
 
 tap "manaflow-ai/cmux"
+tap "mongodb/brew"
 
 # CLI tools
 brew "bat"                  # Cat with syntax highlighting
@@ -40,6 +41,7 @@ brew "pinentry-mac"         # GPG pin entry (macOS GUI/IDE)
 brew "pipx"                 # Python app installer
 brew "pre-commit"           # Git hook runner (.pre-commit-config.yaml)
 brew "ripgrep"              # Fast recursive search
+brew "sevenzip"             # 7-Zip file archiver
 brew "shellcheck"           # Shell script linter
 brew "stow"                 # Symlink farm manager
 brew "tmux"                 # Terminal multiplexer
@@ -56,10 +58,12 @@ cask "session-manager-plugin" # AWS SSM Session Manager plugin (RDS tunnel, ECS 
 # Python
 brew "pipenv"               # Python virtualenv management
 brew "pyenv"                # Python version manager
+brew "uv"                   # Python package and project manager
 
 # Database
 brew "libpq"                # PostgreSQL client library
 brew "mongodb-atlas-cli"    # MongoDB Atlas CLI
+brew "mongodb/brew/mongodb-database-tools" # MongoDB dump, restore, import and export tools
 brew "mongosh"              # MongoDB Shell
 brew "mysql"                # MySQL database
 
@@ -76,22 +80,26 @@ brew "golangci-lint"        # Go linter
 brew "gopls"                # Go language server
 brew "mac-cleanup-go"       # macOS cleanup utility
 brew "rustup"               # Rust toolchain installer
+cask "1password-cli"        # 1Password CLI
 cask "cmux"                 # Terminal multiplexer for coding agents
-cask "cursor"               # AI code editor
+cask "copilot-cli"          # GitHub Copilot CLI
 cask "cursor-cli"           # Cursor CLI
 cask "docker-desktop"       # Container platform
 cask "figma"                # Design tool
 cask "github"               # GitHub Desktop
+cask "grok-build-app"       # AI code editor (formerly Cursor)
 cask "httpie-desktop"       # HTTPie desktop app
 cask "mitmproxy"            # HTTP proxy tool
 cask "ngrok"                # Secure tunneling
 cask "sentry-cli"           # Sentry CLI
 cask "visual-studio-code"   # Code editor
+cask "zed"                  # Multiplayer code editor
 
 # Productivity
 cask "discord"              # Chat app
 cask "notion"               # Note-taking
 cask "notion-calendar"      # Calendar by Notion
+cask "notion-cli"           # Notion CLI
 cask "notion-mail"          # Email by Notion
 cask "slack"                # Team communication
 
