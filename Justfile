@@ -2,7 +2,7 @@
 
 set shell := ["bash", "-cu"]
 
-packages := "zsh vim tmux git ghostty gnupg claude codex agents lazygit herdr zed rex"
+packages := "zsh vim tmux git ghostty gnupg claude codex agents lazygit herdr zed rex pi"
 
 # Show available commands
 default:
@@ -14,7 +14,7 @@ all: brew link plugins claude rex hooks configure
 
 # Create symlinks using GNU Stow
 link:
-    @mkdir -p ~/.config/zsh ~/.config/ghostty ~/.config/lazygit ~/.config/herdr ~/.config/zed ~/.config/rex ~/.gnupg ~/.claude/skills ~/.codex ~/.agents/skills
+    @mkdir -p ~/.config/zsh ~/.config/ghostty ~/.config/lazygit ~/.config/herdr ~/.config/zed ~/.config/rex ~/.gnupg ~/.claude/skills ~/.codex ~/.agents/skills ~/.pi/agent/extensions
     @chmod 700 ~/.gnupg
     @for pkg in {{ packages }}; do stow -v --restow "$pkg"; done
     @sed -i '' "s|pinentry-program .*|pinentry-program $(brew --prefix)/bin/pinentry-mac|" gnupg/.gnupg/gpg-agent.conf

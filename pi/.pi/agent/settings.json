@@ -1,0 +1,25 @@
+{
+  "lastChangelogVersion": "1.10.0",
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-6.3-astra",
+  "modelThinkingLevels": {
+    "openai-codex/gpt-6.3-astra": "xhigh"
+  },
+  "packages": [
+    "npm:pi-usage-meters@0.6.4",
+    "npm:@aholbreich/pi-quota@0.6.0",
+    "npm:pi-web-access@0.48.0"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@aholbreich/pi-quota@0.6.0\",\"scope\":\"user\"}": "0.6.0",
+    "{\"source\":\"npm:pi-web-access@0.48.0\",\"scope\":\"user\"}": "0.48.0"
+  },
+  "enabledModels": [
+    "openai-codex/gpt-6.3-astra",
+    "openai-codex/gpt-6.2-sol",
+    "github-copilot/claude-haiku-5.5",
+    "github-copilot/claude-opus-5.5",
+    "github-copilot/claude-sonnet-5.5"
+  ],
+  "theme": "dark"
+}
