@@ -36,6 +36,7 @@ brew "glances"              # System monitoring tool
 brew "navi"                 # Interactive cheatsheet
 brew "node"                 # Node.js
 brew "pcp"                  # System performance toolkit
+brew "pi-coding-agent"      # Pi coding agent CLI
 brew "pinentry"             # GPG pin entry (terminal)
 brew "pinentry-mac"         # GPG pin entry (macOS GUI/IDE)
 brew "pipx"                 # Python app installer
