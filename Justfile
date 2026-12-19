@@ -20,6 +20,13 @@ link:
     @sed -i '' "s|pinentry-program .*|pinentry-program $(brew --prefix)/bin/pinentry-mac|" gnupg/.gnupg/gpg-agent.conf
     @echo "Symlinks created"
 
+# Pull the latest changes, relink, and install Brewfile packages that are missing
+update:
+    @git pull --ff-only
+    @# A new just process reads the Justfile that the pull brought in.
+    @just link
+    @brew bundle check --no-upgrade --file=Brewfile >/dev/null || brew bundle install --no-upgrade --file=Brewfile
+
 # Remove symlinks
 unlink:
     @for pkg in {{ packages }}; do stow -v --delete "$pkg"; done

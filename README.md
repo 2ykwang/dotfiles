@@ -14,14 +14,16 @@ just link plugins claude rex hooks configure
 Install this repository at `~/dotfiles`. Stow uses its parent directory as the
 link target.
 
-After the first setup, `just all` runs every step at once.
+After the first setup, `just all` runs every step at once. To apply later
+changes on a machine that is already set up, run `just update`.
 
 ## Commands
 
 | command                     | description                                                               |
 | --------------------------- | ------------------------------------------------------------------------- |
 | `just link` / `just unlink` | create/remove symlinks with stow                                          |
-| `just brew`                 | install Homebrew and Brewfile packages                                    |
+| `just update`               | pull, relink, and install missing Brewfile packages without upgrading     |
+| `just brew`                 | install Homebrew and Brewfile packages, upgrading outdated ones           |
 | `just plugins`              | oh-my-zsh, zsh plugins, tmux (tpm), Herdr plugins                         |
 | `just claude`               | Claude Code via the official curl installer; skipped if already installed |
 | `just rex`                  | Rex skill and SessionStart hook for Claude and Codex, then config reload  |
