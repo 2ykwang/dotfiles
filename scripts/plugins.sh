@@ -11,6 +11,7 @@ ZSH_PLUGINS=(
     "zsh-syntax-highlighting|https://github.com/zsh-users/zsh-syntax-highlighting.git"
     "zsh-autosuggestions|https://github.com/zsh-users/zsh-autosuggestions.git"
     "fzf-tab|https://github.com/Aloxaf/fzf-tab.git"
+    "zsh-aside|https://github.com/2ykwang/zsh-aside.git"
 )
 
 install_omz() {

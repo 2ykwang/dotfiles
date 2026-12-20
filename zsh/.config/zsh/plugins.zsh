@@ -7,6 +7,7 @@ export ZSH_THEME="nicoulaj"
 plugins=(
     git
     fzf-tab
+    zsh-aside
     zsh-autosuggestions
     zsh-syntax-highlighting
     zsh-interactive-cd
@@ -14,6 +15,10 @@ plugins=(
 )
 
 # Plugin settings
+ASIDE_PROVIDER=copilot
+ASIDE_MODEL=claude-sonnet-5.5
+ASIDE_KEY='^G'
+ASIDE_REPLY_COLOR=yellow
 zstyle ':omz:plugins:alias-finder' autoload yes
 
 # Load Oh-My-Zsh
