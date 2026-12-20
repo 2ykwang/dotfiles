@@ -7,6 +7,9 @@ command_chaining = true
 enabled = true
 autostart = true
 
+[theme]
+name = "codex-dark"
+
 [threads]
 enabled = true
 resume_chooser = false

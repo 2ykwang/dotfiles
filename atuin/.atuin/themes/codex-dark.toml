@@ -1,0 +1,20 @@
+[theme]
+name = "codex-dark"
+
+[colors]
+Base = "#e0e0e0"
+Title = "#fae4b4"
+Important = "#f696ae"
+Guidance = "#858585"
+Annotation = "#8fbbfa"
+Muted = "#858585"
+AlertInfo = "#98e3d8"
+AlertWarn = "#fae4b4"
+AlertError = "#f696ae"
+
+SyntaxCommand = "#aae3a7"
+SyntaxFlag = "#8fbbfa"
+SyntaxString = "#fae4b4"
+SyntaxVariable = "#98e3d8"
+SyntaxOperator = "#f696ae"
+SyntaxComment = "#858585"
