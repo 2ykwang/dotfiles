@@ -13,6 +13,9 @@ source "$ZSH_CONFIG/plugins.zsh"
 # Load fzf (after oh-my-zsh for fzf-tab to work)
 source "$ZSH_CONFIG/fzf.zsh"
 
+# Load Atuin after fzf for Ctrl+R (history) and Ctrl+T (resume agent threads).
+command -v atuin >/dev/null && eval "$(atuin init zsh)"
+
 # Load aliases
 source "$ZSH_CONFIG/aliases.zsh"
 [[ -f "$ZSH_CONFIG/aliases-secret.zsh" ]] && source "$ZSH_CONFIG/aliases-secret.zsh"

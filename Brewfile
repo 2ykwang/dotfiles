@@ -6,6 +6,7 @@ tap "manaflow-ai/cmux"
 tap "mongodb/brew"
 
 # CLI tools
+brew "atuin"                # Shell history search
 brew "bat"                  # Cat with syntax highlighting
 brew "eza"                  # Modern ls replacement
 brew "btop"                 # Resource monitor
