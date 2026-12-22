@@ -42,7 +42,7 @@ Each top-level directory is a stow package mirroring `$HOME`:
 - The Claude statusline resolves `scripts/statusline.py` from the repository behind
   the `~/.claude/settings.json` symlink.
 - `ghostty/.config/ghostty/themes/zed-macos-classic-dark` holds the terminal colors for Ghostty and Rex. Rex keeps appearance in the app, so after `just rex`, run **Apply Dotfiles Settings** from the Rex command palette (or `rex do apply_dotfiles_settings` with Remote Control on) to apply the theme, font and other settings in `rex/.config/rex/init.lua`.
-- `pi/.pi/agent/`: Pi settings (`settings.json`), `pi-web-access` config (`web-search.json`), `APPEND_SYSTEM.md` and user extensions, linked into `~/.pi/agent`. Set search provider API keys through environment variables, not in `web-search.json`.
+- `pi/.pi/agent/`: Pi settings (`settings.json`), `pi-web-access` config (`web-search.json`), `APPEND_SYSTEM.md`, user extensions, and a `codex-dark` theme matching Atuin, linked into `~/.pi/agent`. Set search provider API keys through environment variables, not in `web-search.json`.
 - `zsh/.config/zsh/aliases-secret.zsh` — machine-local secrets, untracked; `.zshrc` sources it only when present
 - `.claude/skills/brew-update/` — project skill; run `/brew-update` in this repo to sync the Brewfile with installed packages
 
