@@ -2,6 +2,7 @@
 # Brewfile - Homebrew packages
 # =====================================
 
+tap "2ykwang/2ykwang"
 tap "manaflow-ai/cmux"
 tap "mongodb/brew"
 
@@ -51,6 +52,7 @@ brew "vegeta"               # HTTP load testing
 brew "vim"                  # Vim text editor
 brew "wget"                 # File downloader
 brew "wimlib"               # Windows imaging (WIM) tool
+brew "2ykwang/2ykwang/zsh-aside" # AI assistance at the zsh prompt
 
 # AWS & Cloud
 brew "awscli"               # AWS CLI

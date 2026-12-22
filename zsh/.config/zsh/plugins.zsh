@@ -7,7 +7,6 @@ export ZSH_THEME="nicoulaj"
 plugins=(
     git
     fzf-tab
-    zsh-aside
     zsh-autosuggestions
     zsh-syntax-highlighting
     zsh-interactive-cd
@@ -23,3 +22,7 @@ zstyle ':omz:plugins:alias-finder' autoload yes
 
 # Load Oh-My-Zsh
 [[ -f "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
+
+if [[ -f "${HOMEBREW_PREFIX}/share/zsh-aside/zsh-aside.plugin.zsh" ]]; then
+    source "${HOMEBREW_PREFIX}/share/zsh-aside/zsh-aside.plugin.zsh"
+fi
