@@ -3,6 +3,8 @@ bind_ai_resume = true
 enter_accept = true
 command_chaining = true
 
+inline_height = 80
+
 [daemon]
 enabled = true
 autostart = true
@@ -12,4 +14,4 @@ name = "codex-dark"
 
 [threads]
 enabled = true
-resume_chooser = false
+resume_chooser = true
