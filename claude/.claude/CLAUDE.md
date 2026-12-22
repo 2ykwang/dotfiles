@@ -43,10 +43,6 @@
 - Don't over-explain obvious things. Trust the reader to be technical.
 - Match the tone of a GitHub PR review: direct, specific, no fluff.
 
-## 도구
-
-- 사용자가 "하단에 클로드 띄워놔"처럼 화면 위치를 지정해 터미널이나 에이전트를 띄우라고 하면, Herdr를 언급하지 않아도 herdr 스킬을 쓴다.
-
 ## 커밋
 
 - Co-Authored-By 트레일러를 추가하지 않는다.

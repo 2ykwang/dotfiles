@@ -2,7 +2,7 @@
 
 set shell := ["bash", "-cu"]
 
-packages := "zsh vim tmux git ghostty gnupg claude codex agents lazygit herdr zed rex pi atuin"
+packages := "zsh vim tmux git ghostty gnupg claude codex lazygit herdr zed rex pi atuin"
 
 # Show available commands
 default:

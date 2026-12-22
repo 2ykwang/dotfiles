@@ -33,12 +33,11 @@ changes on a machine that is already set up, run `just update`.
 ## Layout
 
 Each top-level directory is a stow package mirroring `$HOME`:
-`zsh`, `vim`, `tmux`, `git`, `ghostty`, `gnupg`, `lazygit`, `claude`, `codex`, `agents`, `herdr`, `zed`, `rex`, `pi`, `atuin`.
+`zsh`, `vim`, `tmux`, `git`, `ghostty`, `gnupg`, `lazygit`, `claude`, `codex`, `herdr`, `zed`, `rex`, `pi`, `atuin`.
 
 - `atuin/.atuin/` contains the Atuin config and a custom `codex-dark` theme. History, keys and logs stay outside the repository.
 - `claude/.claude/` — Claude Code global settings (`CLAUDE.md`, `settings.json`, path-scoped `rules/`), linked into `~/.claude`
 - `codex/.codex/AGENTS.md` is a relative symlink to `claude/.claude/CLAUDE.md`, so Claude and Codex share one global instruction file, coding rules included.
-- `agents/.agents/skills/`: skills shared by Claude and Codex. Codex reads them from `~/.agents/skills`; relative symlinks in `claude/.claude/skills/` expose them to Claude.
 - The Claude statusline resolves `scripts/statusline.py` from the repository behind
   the `~/.claude/settings.json` symlink.
 - `ghostty/.config/ghostty/themes/zed-macos-classic-dark` holds the terminal colors for Ghostty and Rex. Rex keeps appearance in the app, so after `just rex`, run **Apply Dotfiles Settings** from the Rex command palette (or `rex do apply_dotfiles_settings` with Remote Control on) to apply the theme, font and other settings in `rex/.config/rex/init.lua`.
