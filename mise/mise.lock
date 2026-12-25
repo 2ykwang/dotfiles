@@ -195,61 +195,101 @@ provenance = "github-attestations"
 version = "7.18.0"
 backend = "pypi:coverage"
 specifiers = ["latest"]
-uv = { path = "locks/pypi-coverage/7.18.0", digest = "sha256:126e6141c9210ea7c40c554ab3a1e9292a7b1ac2c9a59b7091de2384eb7a8afd" }
+uv = { path = "locks/pypi-coverage/7.18.0~70e6f2dc", digest = "sha256:b0181dae82cff52698e492eacde01fd75393a5e416876e3c2c416effac2a9baf" }
+
+[tools."pypi:coverage".options]
+python = "3.14"
 
 [[tools."pypi:diff-cover"]]
 version = "12.0.0"
 backend = "pypi:diff-cover"
 specifiers = ["latest"]
-uv = { path = "locks/pypi-diff-cover/12.0.0", digest = "sha256:176867f6a4306388f7b2ed8de6255b747dfae0e75ae6c062f08af96f2b5e1a10" }
+uv = { path = "locks/pypi-diff-cover/12.0.0~8543cf57", digest = "sha256:61c3307abd535eede745e42f5cf2a7e4e48cb6b2357a21e112de82ced850a08e" }
+
+[tools."pypi:diff-cover".options]
+python = "3.14"
 
 [[tools."pypi:ghp-import"]]
 version = "2.1.0"
 backend = "pypi:ghp-import"
 specifiers = ["latest"]
-uv = { path = "locks/pypi-ghp-import/2.1.0", digest = "sha256:02873d4828d5e437747a4b7f1c35a26e18fe4fb08f405020a4e6cb787643a72f" }
+uv = { path = "locks/pypi-ghp-import/2.1.0~a47fcefd", digest = "sha256:6917a92e67989a548808b1279313810c3095fd0455c5120fd52636ed1c3ab436" }
+
+[tools."pypi:ghp-import".options]
+python = "3.14"
 
 [[tools."pypi:lac-py"]]
 version = "2026.6.25"
 backend = "pypi:lac-py"
 specifiers = ["latest"]
-uv = { path = "locks/pypi-lac-py/2026.6.25", digest = "sha256:9c9789dcbd97757788b5f84a3aea8838c31f4ea72d1afd0b3a64904704c0d6aa" }
+uv = { path = "locks/pypi-lac-py/2026.6.25~ade7224e", digest = "sha256:2628b5727d2111444a0ed7789401b0650ec1ac6c21bf8b155b320bc5ebd892e4" }
+
+[tools."pypi:lac-py".options]
+python = "3.14"
 
 [[tools."pypi:pre-commit"]]
 version = "4.7.0"
 backend = "pypi:pre-commit"
 specifiers = ["latest"]
-uv = { path = "locks/pypi-pre-commit/4.7.0", digest = "sha256:24720f224e8d085cdc03c75a57a713c6d7074ac462ccbe2d36f0b87c42e1a8e2" }
+uv = { path = "locks/pypi-pre-commit/4.7.0~a14ea6db", digest = "sha256:2021877bd5d972101bf0ea26720b9d1ec489838c9aed3d7b4a4d71837239be39" }
+
+[tools."pypi:pre-commit".options]
+python = "3.14"
 
 [[tools."pypi:pyinstrument"]]
 version = "5.1.4"
 backend = "pypi:pyinstrument"
 specifiers = ["latest"]
-uv = { path = "locks/pypi-pyinstrument/5.1.4", digest = "sha256:90752bc391481c677a8d1fdf588081e7df5855ba6f80b51cafbd93dda0429a2f" }
+uv = { path = "locks/pypi-pyinstrument/5.1.4~94eaa101", digest = "sha256:19e6eeca12cf5090064239380c50289258dc13051a4b5d6c1e56a64ae99a89c2" }
+
+[tools."pypi:pyinstrument".options]
+python = "3.14"
 
 [[tools."pypi:snakeviz"]]
 version = "2.2.2"
 backend = "pypi:snakeviz"
 specifiers = ["latest"]
-uv = { path = "locks/pypi-snakeviz/2.2.2", digest = "sha256:3e769b1ea961f1911ae187548590e1ce879b539af86a5bfb0338f8804e8c6d21" }
+uv = { path = "locks/pypi-snakeviz/2.2.2~672decb2", digest = "sha256:d2783f8f5b9a2016fd801eb0fc3cfb459b8f80320ee7e45c03f583e314ce3571" }
+
+[tools."pypi:snakeviz".options]
+python = "3.14"
 
 [[tools."pypi:specify-cli"]]
 version = "1.5.1"
 backend = "pypi:specify-cli"
 specifiers = ["latest"]
-uv = { path = "locks/pypi-specify-cli/1.5.1", digest = "sha256:fad031f476ab0894231fa3c3659d967b82f34dab8e3ddb07e1b1188505fa4710" }
+uv = { path = "locks/pypi-specify-cli/1.5.1~2841ac38", digest = "sha256:887e38deb0ffc7f6c70bd961f628c3f00925a3666b5c1b1e9ef0b296e6e5bad0" }
+
+[tools."pypi:specify-cli".options]
+python = "3.14"
 
 [[tools."pypi:sqlit-tui"]]
 version = "1.7.0"
 backend = "pypi:sqlit-tui"
 specifiers = ["latest"]
-uv = { path = "locks/pypi-sqlit-tui/1.7.0", digest = "sha256:60e973c9c7e7b8233e19c560e30b18767bd1999fbd93b10795387de4a53a7c64" }
+uv = { path = "locks/pypi-sqlit-tui/1.7.0~820b13f1", digest = "sha256:8ca95a3e7476c7ad3f3837d18b1b31d8c44c08b6fb7734a4bf88cfce981aaa7f" }
+
+[tools."pypi:sqlit-tui".options]
+python = "3.14"
 
 [[tools."pypi:viztracer"]]
 version = "1.1.1"
 backend = "pypi:viztracer"
 specifiers = ["latest"]
-uv = { path = "locks/pypi-viztracer/1.1.1", digest = "sha256:da77ee8dfe7a6b56a5a99b7a305a98d89402b77206e14dfd102ca8f3e44d532b" }
+uv = { path = "locks/pypi-viztracer/1.1.1~008a06ef", digest = "sha256:4f73b7dd500ab6fa18cfb257c77287f921e3764b82151564d7aded44a2aee749" }
+
+[tools."pypi:viztracer".options]
+python = "3.14"
+
+[[tools.python]]
+version = "3.14.11"
+backend = "core:python"
+specifiers = ["3.14"]
+
+[tools.python."platforms.macos-arm64"]
+checksum = "sha256:31560ea435133f1f81691492e56a84471e618ce242a835eb87e24c79c57c993c"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz"
+provenance = "github-attestations"
 
 [[tools.ripgrep]]
 version = "16.0.0"

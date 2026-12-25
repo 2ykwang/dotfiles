@@ -1,6 +1,7 @@
 # The state this Mac should be in. `mise bootstrap` applies it from any directory.
 
 [settings]
+activate_shims = false  # the shims would slow down python3, which mise only has for the Python apps
 dotfiles.root = "~/dotfiles"
 go.set_gobin = false  # keep `go install` binaries in ~/go/bin, where Go upgrades don't remove them
 
@@ -31,17 +32,17 @@ lazygit = "latest"
 pnpm = "latest"
 ruff = "latest"
 shellcheck = "latest"
-# Python apps
-"pypi:coverage" = "latest"
-"pypi:diff-cover" = "latest"
-"pypi:ghp-import" = "latest"
-"pypi:lac-py" = "latest"
-"pypi:pre-commit" = "latest"  # the registry build needs a newer python3 than macOS has
-"pypi:pyinstrument" = "latest"
-"pypi:snakeviz" = "latest"
-"pypi:specify-cli" = "latest"
-"pypi:sqlit-tui" = "latest"
-"pypi:viztracer" = "latest"
+# Python apps. Each needs its own Python, or it runs on whichever one the machine has.
+"pypi:coverage" = { version = "latest", python = "3.14" }
+"pypi:diff-cover" = { version = "latest", python = "3.14" }
+"pypi:ghp-import" = { version = "latest", python = "3.14" }
+"pypi:lac-py" = { version = "latest", python = "3.14" }
+"pypi:pre-commit" = { version = "latest", python = "3.14" }
+"pypi:pyinstrument" = { version = "latest", python = "3.14" }
+"pypi:snakeviz" = { version = "latest", python = "3.14" }
+"pypi:specify-cli" = { version = "latest", python = "3.14" }
+"pypi:sqlit-tui" = { version = "latest", python = "3.14" }
+"pypi:viztracer" = { version = "latest", python = "3.14" }
 # npm apps
 "npm:oh-my-claude-sisyphus" = "latest"
 
