@@ -176,12 +176,19 @@ delta.line-numbers = true
 delta.features = "sbs"
 delta.sbs.side-by-side = true
 
+# Git LFS. The same values that `git lfs install` writes.
+filter.lfs.clean = "git-lfs clean -- %f"
+filter.lfs.smudge = "git-lfs smudge -- %f"
+filter.lfs.process = "git-lfs filter-process"
+filter.lfs.required = true
+
 [bootstrap.settings.macos.dock]
 autohide = true
 
 [tasks.check]
-description = "Compare this machine with the declared state"
-run = "mise bootstrap status --missing"
+description = "Show what applying the declared state would change"
+# `mise bootstrap status` leaves out the Git settings.
+run = "mise bootstrap --dry-run"
 
 [tasks.update]
 description = "Pull the repository and apply it"

@@ -28,7 +28,7 @@ repos:
         name: zsh syntax
         entry: zsh -n
         language: system
-        files: \.zshrc$
+        files: \.zsh(rc|env)$
       # gitleaks reads the staged diff and .gitleaks.toml itself, so it takes no filenames.
       - id: gitleaks
         name: gitleaks
