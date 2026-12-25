@@ -19,15 +19,20 @@ git clone https://github.com/2ykwang/dotfiles ~/dotfiles
 cd ~/dotfiles && mise bootstrap
 ```
 
-Set the identity Git signs with. It stays out of the repository:
+Set the identity Git commits with. It stays out of the repository:
 
 ```sh
 git config --global user.name "..."
 git config --global user.email "..."
-git config --global user.signingkey "..."
 ```
 
-GPG key setup: [GitHub guide](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key)
+1Password signs the commits. Sign in to the app, turn on its SSH agent under **Settings > Developer**, and add the key to `~/.config/1Password/ssh/agent.toml`:
+
+```toml
+[[ssh-keys]]
+vault = "<vault name>"
+item = "Git Signing"
+```
 
 ## Use
 

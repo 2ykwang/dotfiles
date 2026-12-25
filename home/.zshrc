@@ -1,6 +1,5 @@
 # Environment
 export LANG="ko_KR.UTF-8"
-export GPG_TTY=$TTY
 export PAGER="less"
 export LESS="-R"
 export LSCOLORS="Gxfxcxdxbxegedabagacad" # ls

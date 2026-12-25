@@ -74,12 +74,11 @@ lazydocker = "latest"
 "brew:wget" = "latest"         # File downloader
 
 # Git and signing
-"brew-cask:1password-cli" = "latest" # 1Password CLI
-"brew:git" = "latest"                # Version control
-"brew:git-lfs" = "latest"            # Git large file storage
-"brew-cask:github" = "latest"        # GitHub Desktop
-"brew:gnupg" = "latest"              # GPG encryption
-"brew:pinentry-mac" = "latest"       # GPG pin entry
+"brew-cask:1password" = { adopt = true } # Password manager, signs Git commits (keeps an app that is already installed)
+"brew-cask:1password-cli" = "latest"     # 1Password CLI
+"brew:git" = "latest"                    # Version control
+"brew:git-lfs" = "latest"                # Git large file storage
+"brew-cask:github" = "latest"            # GitHub Desktop
 
 # AI
 "brew-cask:chatgpt" = "latest"     # AI assistant
@@ -138,7 +137,7 @@ dotfile_groups = ["home"]
 "~/.config/mise" = { source = "~/dotfiles/mise", mode = "symlink" }
 
 [bootstrap.hooks]
-post-dotfiles = "chmod 700 ~/.gnupg ~/.atuin"
+post-dotfiles = "chmod 700 ~/.atuin"
 
 [bootstrap.repos]
 # zsh plugins
@@ -154,17 +153,19 @@ post-dotfiles = "chmod 700 ~/.gnupg ~/.atuin"
 "~/.local/share/tmux/plugins/tmux-sensible" = { url = "https://github.com/tmux-plugins/tmux-sensible.git" }
 "~/.local/share/tmux/plugins/tmux-yank" = { url = "https://github.com/tmux-plugins/tmux-yank.git" }
 
-# user.name, user.email and user.signingkey stay in ~/.gitconfig, per machine.
+# user.name and user.email stay in ~/.gitconfig, per machine.
 [bootstrap.settings.git]
 # Basics
 init.defaultBranch = "main"
 core.editor = "vim"
 core.excludesFile = "~/.config/git/ignore"
 
-# Signing
+# Signing. 1Password finds the private key by the public key in user.signingkey.
 commit.gpgsign = true
 tag.gpgsign = true
-gpg.program = "/opt/homebrew/bin/gpg"
+gpg.format = "ssh"
+gpg.ssh.program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+user.signingkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFVHKwybhAm6vEmkH1E0DWB62QwBa+6pp64xcFUbN/o7"
 
 # Diffs, shown with delta
 core.pager = "delta"
