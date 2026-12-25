@@ -23,7 +23,6 @@ brew "fzf"                  # Fuzzy finder
 brew "git-delta"            # Git diff viewer (used by git config)
 brew "gh"                   # GitHub CLI
 brew "git"                  # Version control
-brew "herdr"                # Terminal agent multiplexer
 brew "git-lfs"              # Git large file storage
 brew "gitleaks"             # Secret scanner (used by pre-commit hook)
 brew "gnupg"                # GPG encryption

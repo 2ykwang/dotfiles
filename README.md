@@ -24,7 +24,7 @@ changes on a machine that is already set up, run `just update`.
 | `just link` / `just unlink` | create/remove symlinks with stow                                          |
 | `just update`               | pull, relink, and install missing Brewfile packages without upgrading     |
 | `just brew`                 | install Homebrew and Brewfile packages, upgrading outdated ones           |
-| `just plugins`              | oh-my-zsh, zsh plugins, tmux (tpm), Herdr plugins                         |
+| `just plugins`              | oh-my-zsh, zsh plugins, tmux, tpm                                          |
 | `just claude`               | Claude Code via the official curl installer; skipped if already installed |
 | `just rex`                  | Rex skill and SessionStart hook for Claude and Codex, then config reload  |
 | `just hooks`                | install the pre-commit git hook, once per clone (gitleaks, shellcheck)    |
@@ -33,7 +33,7 @@ changes on a machine that is already set up, run `just update`.
 ## Layout
 
 Each top-level directory is a stow package mirroring `$HOME`:
-`zsh`, `vim`, `tmux`, `git`, `ghostty`, `gnupg`, `lazygit`, `claude`, `codex`, `herdr`, `zed`, `rex`, `pi`, `atuin`.
+`zsh`, `vim`, `tmux`, `git`, `ghostty`, `gnupg`, `lazygit`, `claude`, `codex`, `zed`, `rex`, `pi`, `atuin`.
 
 - `atuin/.atuin/` contains the Atuin config and a custom `codex-dark` theme. History, keys and logs stay outside the repository.
 - `claude/.claude/` — Claude Code global settings (`CLAUDE.md`, `settings.json`, path-scoped `rules/`), linked into `~/.claude`
