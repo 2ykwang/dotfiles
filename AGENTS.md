@@ -1,8 +1,38 @@
-# dotfiles 작업 지침
+# Working in this repository
 
-- `home/.claude/CLAUDE.md`는 Codex 전역 지침으로도 쓰인다(`home/.codex/AGENTS.md` 심링크). `@import`처럼 Codex가 해석하지 못하는 문법을 넣지 않는다.
-- 언어별 규칙은 `home/.claude/rules/<언어>.md`에 `paths` frontmatter와 함께 둔다. Codex는 CLAUDE.md `## 코드`의 안내를 보고 직접 읽는다.
-- 특정 요청에서만 필요한 절차는 `home/.agents/skills/<name>/SKILL.md`에 스킬로 두고, `home/.claude/skills/<name>`에 상대 심링크를 추가한다.
-- 에이전트 지침에는 반복 적용할 고정 규칙만 둔다. 조사와 실험 기록은 두지 않는다.
-- 지침은 단언형 한두 줄로 쓴다. 경위와 배경 설명은 쓰지 않는다.
-- 도구, 앱, 링크, Git 설정, macOS 설정은 `mise/config.toml`에 선언한다. 선언할 수 없는 설치만 `mise/tasks/bootstrap.sh`에 둔다.
+`mise bootstrap` sets up a Mac from `mise/config.toml`. This repository is public.
+
+```text
+mise/config.toml   tools, apps, links, Git and macOS settings, commands
+mise/mise.lock     pinned CLI tool versions, generated (mise/locks/ holds their dependencies)
+mise/tasks/        installs that can't be declared
+home/              mirrors $HOME: home/.zshrc is linked to ~/.zshrc
+```
+
+## Making changes
+
+- Declare tools, apps, links, Git settings and macOS settings in `mise/config.toml`. Use `mise/tasks/bootstrap.sh` only for what can't be declared.
+- Put a config file in `home/` at the path it has under `~`. Editing a linked file changes this Mac right away.
+- After changing `[tools]`, run `mise lock --global`. Don't edit `mise.lock` by hand.
+- Declare global npm packages as `"npm:<name>"`. A Node upgrade drops what `npm install -g` installed.
+- Set `adopt = true` on a cask whose app may already be installed by hand.
+- Removing a package from the config doesn't uninstall it.
+
+## Checking
+
+- `dot` is an alias for interactive shells. Run `mise -C ~/dotfiles run check` to preview what would change.
+- Run `pre-commit run --all-files` before you finish.
+- `mise bootstrap packages import -g --dry-run` lists installed formulas that the config doesn't declare.
+
+## Keeping private data out
+
+- Don't add secrets, names, emails, server addresses, private repository names or absolute home paths.
+- These files stay on each machine: `~/.zshrc.local`, `~/.gitconfig`, `~/.ssh/config`, `~/.config/1Password/ssh/agent.toml`.
+- Set Pi's search provider API keys through environment variables, not in `web-search.json`.
+
+## Agent instructions
+
+- `home/.codex/AGENTS.md` links to `home/.claude/CLAUDE.md`. Don't use syntax there that Codex can't read, such as `@import`.
+- Put language rules in `home/.claude/rules/<language>.md` with `paths` frontmatter. Codex finds them through the code section of `CLAUDE.md`.
+- Skills live in `2ykwang/agent-skills`, not here.
+- Write only lasting rules, one or two direct sentences each. Leave out background, research and experiment notes.
