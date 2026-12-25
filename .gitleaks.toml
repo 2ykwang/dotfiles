@@ -6,4 +6,5 @@ useDefault = true
 [[rules]]
 id = "absolute-home-path"
 description = "Absolute home path leaks the local username. Use $HOME or ~."
-regex = '''/(Users|home)/[A-Za-z0-9._-]+'''
+# The leading class skips this repository's own home/ directory, as in dotfiles/home/.zshrc.
+regex = '''(?:^|[^A-Za-z0-9._}-])/(Users|home)/[A-Za-z0-9._-]+'''
