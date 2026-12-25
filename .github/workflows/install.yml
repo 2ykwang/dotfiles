@@ -1,0 +1,31 @@
+name: Install
+
+# Installs everything on a clean machine, apps included. ci.yml skips the apps.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 0 * * 1" # Mondays 09:30 KST
+  workflow_dispatch:
+
+jobs:
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+
+      # The config points at ~/dotfiles.
+      - run: ln -s "$GITHUB_WORKSPACE" ~/dotfiles
+      - run: brew install mise
+
+      - name: Install everything
+        run: mise bootstrap --yes
+
+      - name: Check that nothing is missing
+        run: mise bootstrap status --missing
