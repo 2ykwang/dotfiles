@@ -14,13 +14,13 @@ url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259477"
 provenance = "github-attestations"
 
 [[tools.awscli]]
-version = "2.44.7"
+version = "2.44.8"
 backend = "aqua:aws/aws-cli"
 specifiers = ["latest"]
 
 [tools.awscli."platforms.macos-arm64"]
-checksum = "sha256:ae11cc569ab44602838b9161251a5893343c19e8963883b25ea1f72e568f710e"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.7.pkg"
+checksum = "blake3:6e9c17c8b1429df6c563b63063b33b0b0cca8589c0150fbbc417cb083dc38532"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.8.pkg"
 
 [[tools.bat]]
 version = "0.27.0"
@@ -128,6 +128,16 @@ checksum = "sha256:2d75340ba57a4b4b4c8708a21c2dc8e958a48aaa8bba13b27f77f6e4c0eca
 url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-macos-arm64"
 url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012783"
 provenance = "github-attestations"
+
+[[tools.just]]
+version = "1.60.0"
+backend = "aqua:casey/just"
+specifiers = ["latest"]
+
+[tools.just."platforms.macos-arm64"]
+checksum = "sha256:e106705404a9d8a6309378437503bc32d5e81c60afb194996ea8079f0936debd"
+url = "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/casey/just/releases/assets/908892554"
 
 [[tools.lazydocker]]
 version = "0.25.2"

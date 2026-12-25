@@ -17,6 +17,11 @@ if command -v rex &>/dev/null; then
     rex config reload >/dev/null
 fi
 
+# The gh-stack skill runs this extension.
+if [[ ! -d ~/.local/share/gh/extensions/gh-stack ]]; then
+    gh extension install github/gh-stack
+fi
+
 # Homebrew formulas bring zsh completions along. Tools installed by mise don't.
 completions=~/.local/share/zsh/site-functions
 mkdir -p "$completions"

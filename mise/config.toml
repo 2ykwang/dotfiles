@@ -33,9 +33,10 @@ golangci-lint = "latest"
 ruff = "latest"
 shellcheck = "latest"
 
-# Containers, cloud and APIs
+# Containers, cloud and tasks
 awscli = "latest"
 dive = "latest"
+just = "latest"
 lazydocker = "latest"
 
 # Python apps. Each needs its own Python, or it runs on whichever one the machine has.
@@ -53,16 +54,17 @@ lazydocker = "latest"
 # npm apps
 "npm:oh-my-claude-sisyphus" = "latest"
 
-# GUI apps, fonts and tools that mise can't pin.
+# GUI apps, fonts and tools that mise can't pin. `adopt` keeps an app that was installed by hand.
 [bootstrap.packages]
 # Terminal
-"brew:btop" = "latest"         # Resource monitor
-"brew:cowsay" = "latest"       # ASCII art message generator
-"brew:eza" = "latest"          # Modern ls replacement
-"brew:fortune" = "latest"      # Random quotes
-"brew-cask:ghostty" = "latest" # Terminal emulator
-"brew:tmux" = "latest"         # Terminal multiplexer
-"brew:vim" = "latest"          # Vim text editor
+"brew:btop" = "latest"                 # Resource monitor
+"brew:cowsay" = "latest"               # ASCII art message generator
+"brew:eza" = "latest"                  # Modern ls replacement
+"brew:fortune" = "latest"              # Random quotes
+"brew-cask:ghostty" = "latest"         # Terminal emulator
+"brew-cask:rex-app" = { adopt = true } # Terminal emulator, configured in home/.config/rex
+"brew:tmux" = "latest"                 # Terminal multiplexer
+"brew:vim" = "latest"                  # Vim text editor
 
 # Files and media
 "brew:exiftool" = "latest"     # Media metadata tool
@@ -74,7 +76,7 @@ lazydocker = "latest"
 "brew:wget" = "latest"         # File downloader
 
 # Git and signing
-"brew-cask:1password" = { adopt = true } # Password manager, signs Git commits (keeps an app that is already installed)
+"brew-cask:1password" = { adopt = true } # Password manager, signs Git commits
 "brew-cask:1password-cli" = "latest"     # 1Password CLI
 "brew:git" = "latest"                    # Version control
 "brew:git-lfs" = "latest"                # Git large file storage
@@ -91,7 +93,7 @@ lazydocker = "latest"
 # Editors and design
 "brew-cask:figma" = "latest"          # Design tool
 "brew-cask:grok-build-app" = "latest" # AI code editor (formerly Cursor)
-"brew-cask:zed" = { adopt = true }    # Code editor (keeps an app that is already installed)
+"brew-cask:zed" = { adopt = true }    # Code editor
 
 # Development
 "brew:docker-compose" = "latest"      # Docker Compose
@@ -103,6 +105,7 @@ lazydocker = "latest"
 "brew-cask:mitmproxy" = "latest"      # HTTP proxy tool
 "brew-cask:ngrok" = "latest"          # Secure tunneling
 "brew-cask:sentry-cli" = "latest"     # Sentry CLI
+"brew-cask:tailscale-app" = "latest"  # Private network between machines
 
 # AWS
 "brew-cask:session-manager-plugin" = "latest" # AWS SSM Session Manager plugin (RDS tunnel, ECS Exec)
@@ -110,21 +113,23 @@ lazydocker = "latest"
 # Databases
 "brew:libpq" = "latest"                               # PostgreSQL client library
 "brew:mongodb-atlas-cli" = "latest"                   # MongoDB Atlas CLI
+"brew-cask:mongodb-compass" = { adopt = true }        # MongoDB GUI
 "brew:mongodb/brew/mongodb-database-tools" = "latest" # MongoDB dump, restore, import and export tools
 "brew:mongosh" = "latest"                             # MongoDB Shell
 "brew:mysql" = "latest"                               # MySQL database
 
-# Work and chat
-"brew-cask:discord" = "latest"    # Chat app
-"brew-cask:notion" = "latest"     # Note-taking
-"brew-cask:notion-cli" = "latest" # Notion CLI
-"brew-cask:slack" = "latest"      # Team communication
+# Web, work and chat
+"brew-cask:thebrowsercompany-dia" = { adopt = true } # Browser
+"brew-cask:discord" = "latest"                       # Chat app
+"brew-cask:notion" = "latest"                        # Note-taking
+"brew-cask:notion-cli" = "latest"                    # Notion CLI
+"brew-cask:slack" = "latest"                         # Team communication
 
 # macOS
-"brew-cask:alt-tab" = "latest"   # Window switcher
-"brew:blueutil" = "latest"       # Bluetooth CLI
-"brew:mac-cleanup-go" = "latest" # macOS cleanup utility
-"brew-cask:rectangle" = "latest" # Window manager
+"brew-cask:alt-tab" = "latest"                      # Window switcher
+"brew:blueutil" = "latest"                          # Bluetooth CLI
+"brew:mac-cleanup-go" = "latest"                    # macOS cleanup utility
+"brew-cask:yubico-authenticator" = { adopt = true } # YubiKey settings and codes
 
 # Fonts
 "brew-cask:font-d2coding" = "latest" # D2Coding font
