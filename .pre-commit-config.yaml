@@ -2,7 +2,6 @@ default_install_hook_types: [pre-commit, pre-push]
 default_stages: [pre-commit]
 
 repos:
-  # 기본 검사
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
     hooks:
@@ -10,43 +9,33 @@ repos:
       - id: end-of-file-fixer
         exclude: ^home/\.pi/agent/settings\.json$  # Pi rewrites it without a trailing newline
       - id: check-yaml
+      - id: check-toml
       - id: check-json
         exclude: ^home/\.config/zed/  # Zed settings are JSONC (comments, trailing commas)
       - id: check-added-large-files
       - id: check-symlinks
       - id: detect-private-key
 
-  # 셸 스크립트 검사 (Brewfile로 설치된 shellcheck 사용)
+  # These use the binaries pinned in mise/config.toml.
   - repo: local
     hooks:
       - id: shellcheck
         name: shellcheck
-        entry: shellcheck -x
+        entry: shellcheck
         language: system
-        types: [shell]
-        files: (\.sh|\.zsh|\.zshrc)$
-
-  # Uses the Brewfile's gitleaks binary. It picks up .gitleaks.toml from the
-  # repo root and reads the staged diff itself, so it takes no filenames.
-  - repo: local
-    hooks:
+        files: \.sh$
+      - id: zsh-syntax
+        name: zsh syntax
+        entry: zsh -n
+        language: system
+        files: \.zshrc$
+      # gitleaks reads the staged diff and .gitleaks.toml itself, so it takes no filenames.
       - id: gitleaks
         name: gitleaks
         entry: gitleaks git --pre-commit --staged --redact --verbose --no-banner
         language: system
         pass_filenames: false
-
-  # The commit stage only sees changed files, so recheck every shell script
-  # and the commits being pushed. This also catches --no-verify commits.
-  - repo: local
-    hooks:
-      - id: shellcheck-all
-        name: shellcheck (all files)
-        entry: pre-commit run shellcheck --all-files
-        language: system
-        pass_filenames: false
-        always_run: true
-        stages: [pre-push]
+      # Rescans the commits being pushed, which catches --no-verify commits.
       # Pushing from the root commit leaves FROM_REF empty, so this scans the
       # full history.
       - id: gitleaks-push

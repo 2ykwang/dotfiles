@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  bootstrap:
+    runs-on: macos-latest
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+
+      # The config points at ~/dotfiles.
+      - run: ln -s "$GITHUB_WORKSPACE" ~/dotfiles
+      - run: brew install mise
+
+      # Packages are mostly GUI apps, too large to install on every push.
+      - name: Apply to a clean machine
+        run: mise bootstrap --yes --skip packages
+
+      - name: Check that every link is in place
+        run: mise dot status --missing
+
+      - name: Start a shell with the pinned tools
+        run: zsh -ic 'command -v rg fzf node'
+
+      - name: Lint
+        run: mise exec -- pre-commit run --all-files

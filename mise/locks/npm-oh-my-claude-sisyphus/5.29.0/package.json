@@ -1,0 +1,7 @@
+{
+  "name": "mise-npm-install",
+  "private": true,
+  "dependencies": {
+    "oh-my-claude-sisyphus": "5.29.0"
+  }
+}

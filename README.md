@@ -1,51 +1,52 @@
 # dotfiles
 
-macOS dotfiles managed with GNU Stow and a Justfile.
+macOS (Apple Silicon) setup, declared in one [mise](https://mise.jdx.dev) config.
+
+```text
+mise/config.toml   tools, apps, links, Git and macOS settings, commands
+mise/mise.lock     pinned CLI tool versions (mise/locks/ holds their dependencies)
+mise/tasks/        installers that have no declarative form
+home/              mirrors $HOME: home/.zshrc is linked to ~/.zshrc
+```
 
 ## Install
 
+Install [Homebrew](https://brew.sh), then:
+
 ```sh
+brew install mise git
 git clone https://github.com/2ykwang/dotfiles ~/dotfiles
-cd ~/dotfiles
-bash scripts/brew.sh   # Homebrew + Brewfile packages (installs stow, just)
-just link plugins claude rex hooks configure
+cd ~/dotfiles && mise bootstrap
 ```
 
-Install this repository at `~/dotfiles`. Stow uses its parent directory as the
-link target.
+Set the identity Git signs with. It stays out of the repository:
 
-After the first setup, `just all` runs every step at once. To apply later
-changes on a machine that is already set up, run `just update`.
+```sh
+git config --global user.name "..."
+git config --global user.email "..."
+git config --global user.signingkey "..."
+```
 
-## Commands
-
-| command                     | description                                                               |
-| --------------------------- | ------------------------------------------------------------------------- |
-| `just link` / `just unlink` | create/remove symlinks with stow                                          |
-| `just update`               | pull, relink, and install missing Brewfile packages without upgrading     |
-| `just brew`                 | install Homebrew and Brewfile packages, upgrading outdated ones           |
-| `just plugins`              | oh-my-zsh, zsh plugins, tmux, tpm                                          |
-| `just claude`               | Claude Code via the official curl installer; skipped if already installed |
-| `just rex`                  | Rex skill and SessionStart hook for Claude and Codex, then config reload  |
-| `just hooks`                | install the pre-commit git hook, once per clone (gitleaks, shellcheck)    |
-| `just configure`            | interactive git user / GPG signing setup                                  |
-
-## Layout
-
-Each top-level directory is a stow package mirroring `$HOME`:
-`zsh`, `vim`, `tmux`, `git`, `ghostty`, `gnupg`, `lazygit`, `claude`, `codex`, `zed`, `rex`, `pi`, `atuin`.
-
-- `atuin/.atuin/` contains the Atuin config and a custom `codex-dark` theme. History, keys and logs stay outside the repository.
-- `claude/.claude/` — Claude Code global settings (`CLAUDE.md`, `settings.json`, path-scoped `rules/`), linked into `~/.claude`
-- `codex/.codex/AGENTS.md` is a relative symlink to `claude/.claude/CLAUDE.md`, so Claude and Codex share one global instruction file, coding rules included.
-- The Claude statusline resolves `scripts/statusline.py` from the repository behind
-  the `~/.claude/settings.json` symlink.
-- `ghostty/.config/ghostty/themes/zed-macos-classic-dark` holds the terminal colors for Ghostty and Rex. Rex keeps appearance in the app, so after `just rex`, run **Apply Dotfiles Settings** from the Rex command palette (or `rex do apply_dotfiles_settings` with Remote Control on) to apply the theme, font and other settings in `rex/.config/rex/init.lua`.
-- `pi/.pi/agent/`: Pi settings (`settings.json`), `pi-web-access` config (`web-search.json`), `APPEND_SYSTEM.md`, user extensions, and a `codex-dark` theme matching Atuin, linked into `~/.pi/agent`. Set search provider API keys through environment variables, not in `web-search.json`.
-- `zsh/.config/zsh/aliases-secret.zsh` — machine-local secrets, untracked; `.zshrc` sources it only when present
-- `.claude/skills/brew-update/` — project skill; run `/brew-update` in this repo to sync the Brewfile with installed packages
-
-## Git / GPG
-
-`just configure` sets git user, signing key and defaults.
 GPG key setup: [GitHub guide](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key)
+
+## Use
+
+| command       | description                                                 |
+| ------------- | ----------------------------------------------------------- |
+| `dot check`   | list what differs from the declared state                   |
+| `dot update`  | pull the repository and apply it, without raising versions  |
+| `dot upgrade` | upgrade tools, packages, plugins and apps to newer versions |
+
+- To add a tool, app or setting, edit `mise/config.toml` and run `mise bootstrap`. Add `--dry-run` to preview it.
+- Add global npm packages to the config as `"npm:<name>"`. A Node upgrade drops what `npm install -g` installed.
+- To add a config file, put it in `home/` at the path it has under `~` and run `mise bootstrap`.
+- Removing a package from the config doesn't uninstall it.
+- `mise bootstrap packages import -g --dry-run` lists installed formulas that the config doesn't declare.
+- `dot upgrade` rewrites `mise.lock` and `mise/locks/`, so commit them afterwards.
+
+## Notes
+
+- `~/.zshrc.local` holds machine-local settings and secrets. `.zshrc` sources it when it exists.
+- `home/.codex/AGENTS.md` links to `home/.claude/CLAUDE.md`, so Claude and Codex share one instruction file.
+- Ghostty and Rex share the colors in `home/.config/ghostty/themes/`. Rex keeps appearance in the app, so run **Apply Dotfiles Settings** from its command palette after a change.
+- Set Pi's search provider API keys through environment variables, not in `web-search.json`.

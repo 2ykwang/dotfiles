@@ -1,0 +1,3 @@
+# Dependency graphs that mise generates for the Python and npm tools
+mise/locks/** -diff linguist-generated
+mise/mise.lock linguist-generated
