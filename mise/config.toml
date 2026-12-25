@@ -1,37 +1,43 @@
 # The state this Mac should be in. `mise bootstrap` applies it from any directory.
 
 [settings]
-activate_shims = false  # the shims would slow down python3, which mise only has for the Python apps
+activate_shims = false       # the shims would slow down python3, which mise only has for the Python apps
 dotfiles.root = "~/dotfiles"
-go.set_gobin = false  # keep `go install` binaries in ~/go/bin, where Go upgrades don't remove them
+go.set_gobin = false         # keep `go install` binaries in ~/go/bin, where Go upgrades don't remove them
 
 # CLI tools. mise.lock pins the versions.
 [tools]
-# Languages
+# Languages and package managers
 go = "latest"
 node = "latest"
+pnpm = "latest"
 rust = "stable"
 uv = "latest"
+
 # Shell
 atuin = "latest"
 bat = "latest"
-delta = "latest"
 direnv = "latest"
 fzf = "latest"
 jq = "latest"
 ripgrep = "latest"
-# Development
-awscli = "latest"
-dive = "latest"
+
+# Git
+delta = "latest"
 gh = "latest"
 gitleaks = "latest"
-golangci-lint = "latest"
-hurl = "latest"
-lazydocker = "latest"
 lazygit = "latest"
-pnpm = "latest"
+
+# Linters
+golangci-lint = "latest"
 ruff = "latest"
 shellcheck = "latest"
+
+# Containers, cloud and APIs
+awscli = "latest"
+dive = "latest"
+lazydocker = "latest"
+
 # Python apps. Each needs its own Python, or it runs on whichever one the machine has.
 "pypi:coverage" = { version = "latest", python = "3.14" }
 "pypi:diff-cover" = { version = "latest", python = "3.14" }
@@ -43,77 +49,86 @@ shellcheck = "latest"
 "pypi:specify-cli" = { version = "latest", python = "3.14" }
 "pypi:sqlit-tui" = { version = "latest", python = "3.14" }
 "pypi:viztracer" = { version = "latest", python = "3.14" }
+
 # npm apps
 "npm:oh-my-claude-sisyphus" = "latest"
 
 # GUI apps, fonts and tools that mise can't pin.
 [bootstrap.packages]
-# CLI tools
-"brew:blueutil" = "latest"                     # Bluetooth CLI
-"brew:btop" = "latest"                         # Resource monitor
-"brew:cowsay" = "latest"                       # ASCII art message generator
-"brew:exiftool" = "latest"                     # Media metadata tool
-"brew:eza" = "latest"                          # Modern ls replacement
-"brew:ffmpeg" = "latest"                       # Media converter
-"brew:fortune" = "latest"                      # Random quotes
-"brew:gemini-cli" = "latest"                   # Google Gemini CLI
-"brew:git" = "latest"                          # Version control
-"brew:git-lfs" = "latest"                      # Git large file storage
-"brew:gnupg" = "latest"                        # GPG encryption
-"brew:httpie" = "latest"                       # HTTP client
-"brew:pi-coding-agent" = "latest"              # Pi coding agent CLI
-"brew:pinentry-mac" = "latest"                 # GPG pin entry
-"brew:sevenzip" = "latest"                     # 7-Zip file archiver
-"brew:tmux" = "latest"                         # Terminal multiplexer
-"brew:vim" = "latest"                          # Vim text editor
-"brew:wget" = "latest"                         # File downloader
-# AWS & Cloud
-"brew:gimme-aws-creds" = "latest"              # AWS credentials helper
-"brew-cask:session-manager-plugin" = "latest"  # AWS SSM Session Manager plugin (RDS tunnel, ECS Exec)
-# Database
-"brew:libpq" = "latest"                        # PostgreSQL client library
-"brew:mongodb-atlas-cli" = "latest"            # MongoDB Atlas CLI
-"brew:mongodb/brew/mongodb-database-tools" = "latest"  # MongoDB dump, restore, import and export tools
-"brew:mongosh" = "latest"                      # MongoDB Shell
-"brew:mysql" = "latest"                        # MySQL database
-# Libraries
-"brew:expat" = "latest"                        # XML parser library
-"brew:librsvg" = "latest"                      # SVG rendering library
-# Dev tools
-"brew:docker-compose" = "latest"               # Docker Compose
-"brew:gopls" = "latest"                        # Go language server
-"brew:mac-cleanup-go" = "latest"               # macOS cleanup utility
-"brew-cask:1password-cli" = "latest"           # 1Password CLI
-"brew-cask:copilot-cli" = "latest"             # GitHub Copilot CLI
-"brew-cask:cursor-cli" = "latest"              # Cursor CLI
-"brew-cask:docker-desktop" = "latest"          # Container platform
-"brew-cask:figma" = "latest"                   # Design tool
-"brew-cask:github" = "latest"                  # GitHub Desktop
-"brew-cask:grok-build-app" = "latest"          # AI code editor (formerly Cursor)
-"brew-cask:httpie-desktop" = "latest"          # HTTPie desktop app
-"brew-cask:mitmproxy" = "latest"               # HTTP proxy tool
-"brew-cask:ngrok" = "latest"                   # Secure tunneling
-"brew-cask:sentry-cli" = "latest"              # Sentry CLI
-"brew-cask:visual-studio-code" = "latest"      # Code editor
-"brew-cask:zed" = { adopt = true }             # Code editor (keeps an app that is already installed)
-# Productivity
-"brew-cask:discord" = "latest"                 # Chat app
-"brew-cask:notion" = "latest"                  # Note-taking
-"brew-cask:notion-calendar" = "latest"         # Calendar by Notion
-"brew-cask:notion-cli" = "latest"              # Notion CLI
-"brew-cask:notion-mail" = "latest"             # Email by Notion
-"brew-cask:slack" = "latest"                   # Team communication
-# Utilities
-"brew-cask:alt-tab" = "latest"                 # Window switcher
-"brew-cask:chatgpt" = "latest"                 # AI assistant
-"brew-cask:claude" = "latest"                  # Claude desktop app
-"brew-cask:codex" = "latest"                   # OpenAI Codex CLI
-"brew-cask:ghostty" = "latest"                 # Terminal emulator
-"brew-cask:iina" = "latest"                    # Video player
-"brew-cask:rectangle" = "latest"               # Window manager
-"brew-cask:spotify" = "latest"                 # Music streaming
+# Terminal
+"brew:btop" = "latest"         # Resource monitor
+"brew:cowsay" = "latest"       # ASCII art message generator
+"brew:eza" = "latest"          # Modern ls replacement
+"brew:fortune" = "latest"      # Random quotes
+"brew-cask:ghostty" = "latest" # Terminal emulator
+"brew:tmux" = "latest"         # Terminal multiplexer
+"brew:vim" = "latest"          # Vim text editor
+
+# Files and media
+"brew:exiftool" = "latest"     # Media metadata tool
+"brew:ffmpeg" = "latest"       # Media converter
+"brew-cask:iina" = "latest"    # Video player
+"brew:librsvg" = "latest"      # SVG rendering library
+"brew:sevenzip" = "latest"     # 7-Zip file archiver
+"brew-cask:spotify" = "latest" # Music streaming
+"brew:wget" = "latest"         # File downloader
+
+# Git and signing
+"brew-cask:1password-cli" = "latest" # 1Password CLI
+"brew:git" = "latest"                # Version control
+"brew:git-lfs" = "latest"            # Git large file storage
+"brew-cask:github" = "latest"        # GitHub Desktop
+"brew:gnupg" = "latest"              # GPG encryption
+"brew:pinentry-mac" = "latest"       # GPG pin entry
+
+# AI
+"brew-cask:chatgpt" = "latest"     # AI assistant
+"brew-cask:claude" = "latest"      # Claude desktop app
+"brew-cask:codex" = "latest"       # OpenAI Codex CLI
+"brew-cask:copilot-cli" = "latest" # GitHub Copilot CLI
+"brew:gemini-cli" = "latest"       # Google Gemini CLI
+"brew:pi-coding-agent" = "latest"  # Pi coding agent CLI
+
+# Editors and design
+"brew-cask:figma" = "latest"          # Design tool
+"brew-cask:grok-build-app" = "latest" # AI code editor (formerly Cursor)
+"brew-cask:zed" = { adopt = true }    # Code editor (keeps an app that is already installed)
+
+# Development
+"brew:docker-compose" = "latest"      # Docker Compose
+"brew-cask:docker-desktop" = "latest" # Container platform
+"brew:expat" = "latest"               # XML parser library
+"brew:gopls" = "latest"               # Go language server
+"brew:httpie" = "latest"              # HTTP client
+"brew-cask:httpie-desktop" = "latest" # HTTPie desktop app
+"brew-cask:mitmproxy" = "latest"      # HTTP proxy tool
+"brew-cask:ngrok" = "latest"          # Secure tunneling
+"brew-cask:sentry-cli" = "latest"     # Sentry CLI
+
+# AWS
+"brew-cask:session-manager-plugin" = "latest" # AWS SSM Session Manager plugin (RDS tunnel, ECS Exec)
+
+# Databases
+"brew:libpq" = "latest"                               # PostgreSQL client library
+"brew:mongodb-atlas-cli" = "latest"                   # MongoDB Atlas CLI
+"brew:mongodb/brew/mongodb-database-tools" = "latest" # MongoDB dump, restore, import and export tools
+"brew:mongosh" = "latest"                             # MongoDB Shell
+"brew:mysql" = "latest"                               # MySQL database
+
+# Work and chat
+"brew-cask:discord" = "latest"    # Chat app
+"brew-cask:notion" = "latest"     # Note-taking
+"brew-cask:notion-cli" = "latest" # Notion CLI
+"brew-cask:slack" = "latest"      # Team communication
+
+# macOS
+"brew-cask:alt-tab" = "latest"   # Window switcher
+"brew:blueutil" = "latest"       # Bluetooth CLI
+"brew:mac-cleanup-go" = "latest" # macOS cleanup utility
+"brew-cask:rectangle" = "latest" # Window manager
+
 # Fonts
-"brew-cask:font-d2coding" = "latest"           # D2Coding font
+"brew-cask:font-d2coding" = "latest" # D2Coding font
 
 # Links every file in home/ to the same path in ~, and mise/ to ~/.config/mise.
 [bootstrap]
@@ -126,9 +141,12 @@ dotfile_groups = ["home"]
 post-dotfiles = "chmod 700 ~/.gnupg ~/.atuin"
 
 [bootstrap.repos]
+# zsh plugins
 "~/.local/share/zsh/plugins/fzf-tab" = { url = "https://github.com/Aloxaf/fzf-tab.git" }
 "~/.local/share/zsh/plugins/zsh-autosuggestions" = { url = "https://github.com/zsh-users/zsh-autosuggestions.git" }
 "~/.local/share/zsh/plugins/zsh-syntax-highlighting" = { url = "https://github.com/zsh-users/zsh-syntax-highlighting.git" }
+
+# tmux plugins
 "~/.local/share/tmux/plugins/catppuccin" = { url = "https://github.com/catppuccin/tmux.git", ref = "v2.1.3" }
 "~/.local/share/tmux/plugins/tmux-continuum" = { url = "https://github.com/tmux-plugins/tmux-continuum.git" }
 "~/.local/share/tmux/plugins/tmux-prefix-highlight" = { url = "https://github.com/tmux-plugins/tmux-prefix-highlight.git" }
@@ -138,14 +156,19 @@ post-dotfiles = "chmod 700 ~/.gnupg ~/.atuin"
 
 # user.name, user.email and user.signingkey stay in ~/.gitconfig, per machine.
 [bootstrap.settings.git]
+# Basics
+init.defaultBranch = "main"
 core.editor = "vim"
 core.excludesFile = "~/.config/git/ignore"
-core.pager = "delta"
-interactive.diffFilter = "delta --color-only"
+
+# Signing
 commit.gpgsign = true
 tag.gpgsign = true
 gpg.program = "/opt/homebrew/bin/gpg"
-init.defaultBranch = "main"
+
+# Diffs, shown with delta
+core.pager = "delta"
+interactive.diffFilter = "delta --color-only"
 delta.navigate = true
 delta.line-numbers = true
 # A feature, not [delta], so lazygit's narrow panel can drop it with --features=
@@ -161,14 +184,17 @@ run = "mise bootstrap status --missing"
 
 [tasks.update]
 description = "Pull the repository and apply it"
-run = ["git -C ~/dotfiles pull --ff-only", "mise bootstrap --yes --prune-dotfiles"]
+run = [
+    "git -C ~/dotfiles pull --ff-only",
+    "mise bootstrap --yes --prune-dotfiles",
+]
 
 [tasks.upgrade]
 description = "Upgrade tools, packages, plugins and apps"
 run = [
-  "mise upgrade",
-  "mise bootstrap packages upgrade --yes",
-  "mise bootstrap repos update",
-  # Covers mise itself and the casks that Homebrew installed.
-  "brew upgrade",
+    "mise upgrade",
+    "mise bootstrap packages upgrade --yes",
+    "mise bootstrap repos update",
+    # Covers mise itself and the casks that Homebrew installed.
+    "brew upgrade",
 ]

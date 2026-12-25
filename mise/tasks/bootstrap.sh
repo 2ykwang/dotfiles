@@ -31,6 +31,5 @@ uvx --generate-shell-completion zsh >"$completions/_uvx"
 for tool in dive gitleaks golangci-lint; do
     "$tool" completion zsh >"$completions/_$tool"
 done
-cp "$(dirname "$(mise which hurl)")"/../completions/_hurl{,fmt} "$completions"
 
 cd ~/dotfiles && pre-commit install
