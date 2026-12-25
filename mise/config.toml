@@ -182,8 +182,90 @@ filter.lfs.smudge = "git-lfs smudge -- %f"
 filter.lfs.process = "git-lfs filter-process"
 filter.lfs.required = true
 
+# macOS settings. Some show only after a new login or an app restart.
 [bootstrap.settings.macos.dock]
 autohide = true
+tilesize = 31
+
+[bootstrap.settings.macos.finder]
+preferred_view_style = "list"
+
+[bootstrap.settings.macos.keyboard]
+key_repeat = 2
+initial_key_repeat = 15
+automatic_capitalization = false
+automatic_spelling_correction = false
+fn_state = true
+
+[bootstrap.settings.macos.trackpad]
+tap_to_click = true
+three_finger_drag = true
+
+# Settings that have no named key
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+AppleInterfaceStyle = "Dark"
+NSAutomaticDashSubstitutionEnabled = false
+NSAutomaticInlinePredictionEnabled = false
+NSAutomaticPeriodSubstitutionEnabled = false
+NSAutomaticQuoteSubstitutionEnabled = false
+WebAutomaticSpellingCorrectionEnabled = false
+# Mutes the alert sound
+"com.apple.sound.beep.volume" = 0.0
+
+# The bottom left corner opens Launchpad.
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+wvous-bl-corner = 11
+wvous-bl-modifier = 0
+
+# A window manager app does the tiling.
+[bootstrap.settings.macos.defaults."com.apple.WindowManager"]
+EnableTilingByEdgeDrag = false
+EnableTopTilingByEdgeDrag = false
+
+# Command+Space switches the input source.
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["60"]
+value = { enabled = true, value = { type = "standard", parameters = [
+    32,
+    49,
+    1048576,
+] } }
+
+# Control+Space opens Spotlight.
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["64"]
+value = { enabled = true, value = { type = "standard", parameters = [
+    32,
+    49,
+    262144,
+] } }
+
+# HHKB keyboards (vendor 1278, products 32 and 34): swap Control and Command.
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "NSGlobalDomain"
+key = "com.apple.keyboard.modifiermapping.1278-32-0"
+host = "current"
+value = [
+    { HIDKeyboardModifierMappingSrc = 30064771299, HIDKeyboardModifierMappingDst = 30064771296 },
+    { HIDKeyboardModifierMappingSrc = 30064771296, HIDKeyboardModifierMappingDst = 30064771299 },
+    { HIDKeyboardModifierMappingSrc = 30064771303, HIDKeyboardModifierMappingDst = 30064771300 },
+    { HIDKeyboardModifierMappingSrc = 30064771300, HIDKeyboardModifierMappingDst = 30064771303 },
+]
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "NSGlobalDomain"
+key = "com.apple.keyboard.modifiermapping.1278-34-0"
+host = "current"
+value = [
+    { HIDKeyboardModifierMappingSrc = 30064771300, HIDKeyboardModifierMappingDst = 30064771303 },
+    { HIDKeyboardModifierMappingSrc = 30064771296, HIDKeyboardModifierMappingDst = 30064771299 },
+    { HIDKeyboardModifierMappingSrc = 30064771299, HIDKeyboardModifierMappingDst = 30064771296 },
+    { HIDKeyboardModifierMappingSrc = 30064771303, HIDKeyboardModifierMappingDst = 30064771300 },
+]
 
 [tasks.check]
 description = "Show what applying the declared state would change"
